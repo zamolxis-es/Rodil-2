@@ -1,143 +1,129 @@
 import Link from 'next/link';
+import { motion } from 'framer-motion';
+import HeroSection from '@/components/HeroSection';
+import HomeGallery from '@/components/HomeGallery';
+import ReviewsSection from '@/components/ReviewsSection';
 import CTAButton from '@/components/CTAButton';
 import { PuertasIcon, ArmariosIcon, TarimasIcon } from '@/components/Icons';
-import ReviewsSection from '@/components/ReviewsSection';
-import HeroSection from '@/components/HeroSection';
 
 export default function HomePage() {
-  const services = [
-    {
-      title: 'Puertas',
-      description: 'Fabricamos e instalamos todo tipo de puertas de interior y exterior: lacadas, barnizadas, en madera natural o estilo rústico.',
-      href: '/servicios#puertas',
-    },
-    {
-      title: 'Armarios',
-      description: 'Creamos armarios totalmente a medida con frentes abatibles o correderas, vestidores e interiores personalizados.',
-      href: '/servicios#armarios',
-    },
-    {
-      title: 'Tarimas',
-      description: 'Instalamos tarimas resistentes y elegantes para interiores y exteriores, adaptadas a cada estancia de tu hogar.',
-      href: '/servicios#tarimas',
-    },
-  ];
-
-  const benefits = [
-    {
-      title: 'Materiales de Primera Calidad',
-      description: 'Utilizamos solo los mejores materiales para garantizar la durabilidad y el acabado perfecto de cada proyecto.',
-    },
-    {
-      title: 'Diseño Personalizado',
-      description: 'Cada proyecto es único. Diseñamos soluciones que se adaptan perfectamente a tu espacio y estilo.',
-    },
-    {
-      title: 'Instalación Profesional',
-      description: 'Nuestro equipo de expertos garantiza una instalación impecable con acabados profesionales.',
-    },
-    {
-      title: 'Atención Personalizada',
-      description: 'Te acompañamos en todo el proceso, desde el diseño hasta la instalación, con un trato cercano y profesional.',
-    },
-  ];
-
   return (
-    <>
+    <div className="bg-neutral-950 min-h-screen text-white">
       {/* Hero Section */}
       <HeroSection />
 
-      {/* Services Overview */}
-      <section className="py-20 bg-white">
+      {/* Services Overview - Redesigned for Dark Theme */}
+      <section className="py-24 bg-neutral-900 border-t border-white/5">
         <div className="container-custom">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
-              Nuestros Servicios
+            <span className="text-primary-500 font-bold tracking-widest uppercase text-sm mb-3 block">
+              Nuestra Experiencia
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+              Soluciones a Medida
             </h2>
-            <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-              Soluciones integrales de carpintería para renovar tu hogar con calidad y diseño
+            <p className="text-lg text-neutral-400 max-w-2xl mx-auto">
+              Combinamos técnicas artesanales con diseño contemporáneo para crear espacios únicos.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Link href="/servicios#puertas" className="group bg-white border border-neutral-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <PuertasIcon className="w-16 h-16 text-primary-600 mb-4" />
-              <h3 className="text-2xl font-bold text-neutral-900 mb-3 group-hover:text-primary-600 transition-colors">
-                Puertas
-              </h3>
-              <p className="text-neutral-600 mb-4">Fabricamos e instalamos todo tipo de puertas de interior y exterior: lacadas, barnizadas, en madera natural o estilo rústico.</p>
-              <span className="text-accent-500 font-semibold inline-flex items-center group-hover:gap-2 transition-all">
-                Saber más
-                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
+            {/* Service 1: Puertas */}
+            <Link href="/servicios#puertas" className="group relative bg-neutral-800 rounded-3xl p-8 overflow-hidden hover:-translate-y-2 transition-transform duration-300">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="w-16 h-16 bg-neutral-700/50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-600 transition-colors">
+                  <PuertasIcon className="w-8 h-8 text-neutral-300 group-hover:text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">Puertas</h3>
+                <p className="text-neutral-400 mb-6 flex-grow">
+                  Interiores y exteriores. Lacadas, rústicas o de diseño. La primera impresión de tu hogar.
+                </p>
+                <div className="flex items-center text-primary-500 font-semibold group-hover:text-primary-400">
+                  Explorar opciones
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
             </Link>
 
-            <Link href="/servicios#armarios" className="group bg-white border border-neutral-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <ArmariosIcon className="w-16 h-16 text-primary-600 mb-4" />
-              <h3 className="text-2xl font-bold text-neutral-900 mb-3 group-hover:text-primary-600 transition-colors">
-                Armarios
-              </h3>
-              <p className="text-neutral-600 mb-4">Creamos armarios totalmente a medida con frentes abatibles o correderas, vestidores e interiores personalizados.</p>
-              <span className="text-accent-500 font-semibold inline-flex items-center group-hover:gap-2 transition-all">
-                Saber más
-                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
+            {/* Service 2: Armarios */}
+            <Link href="/servicios#armarios" className="group relative bg-neutral-800 rounded-3xl p-8 overflow-hidden hover:-translate-y-2 transition-transform duration-300">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="w-16 h-16 bg-neutral-700/50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-600 transition-colors">
+                  <ArmariosIcon className="w-8 h-8 text-neutral-300 group-hover:text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">Armarios</h3>
+                <p className="text-neutral-400 mb-6 flex-grow">
+                  Orden y estilo. Vestidores y frentes de armario diseñados para maximizar tu espacio.
+                </p>
+                <div className="flex items-center text-primary-500 font-semibold group-hover:text-primary-400">
+                  Ver diseños
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
             </Link>
 
-            <Link href="/servicios#tarimas" className="group bg-white border border-neutral-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <TarimasIcon className="w-16 h-16 text-primary-600 mb-4" />
-              <h3 className="text-2xl font-bold text-neutral-900 mb-3 group-hover:text-primary-600 transition-colors">
-                Tarimas
-              </h3>
-              <p className="text-neutral-600 mb-4">Instalamos tarimas resistentes y elegantes para interiores y exteriores, adaptadas a cada estancia de tu hogar.</p>
-              <span className="text-accent-500 font-semibold inline-flex items-center group-hover:gap-2 transition-all">
-                Saber más
-                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
+            {/* Service 3: Tarimas */}
+            <Link href="/servicios#tarimas" className="group relative bg-neutral-800 rounded-3xl p-8 overflow-hidden hover:-translate-y-2 transition-transform duration-300">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="w-16 h-16 bg-neutral-700/50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-600 transition-colors">
+                  <TarimasIcon className="w-8 h-8 text-neutral-300 group-hover:text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">Tarimas</h3>
+                <p className="text-neutral-400 mb-6 flex-grow">
+                  La base de tu hogar. Suelos laminados y de madera natural de alta resistencia.
+                </p>
+                <div className="flex items-center text-primary-500 font-semibold group-hover:text-primary-400">
+                  Descubrir suelos
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* About Preview */}
-      <section className="py-20 bg-gradient-to-br from-primary-50 to-white">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
-                ¿Por Qué Elegirnos?
+      {/* Integrated Integrated Gallery */}
+      <HomeGallery />
+
+      {/* About Preview - Dark */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/madera-bg-dark.png')] bg-cover opacity-10" />
+        <div className="container-custom relative z-10">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-8">
+                Más que carpinteros,<br />somos artesanos.
               </h2>
-              <p className="text-lg text-neutral-600">
-                En RODIL combinamos tradición artesanal con diseño moderno
-              </p>
+              <div className="space-y-6 text-lg text-neutral-300">
+                <p>
+                  En <strong>RODIL</strong>, creemos que la madera tiene alma. Cada puerta que instalamos, cada armario que diseñamos, lleva consigo el compromiso de calidad que nos ha definido durante más de 15 años.
+                </p>
+                <p>
+                  No solo vendemos productos; creamos el ambiente donde vivirás tus mejores momentos.
+                </p>
+              </div>
+              <div className="mt-10">
+                <Link
+                  href="/nosotros"
+                  className="bg-white text-neutral-900 px-8 py-4 rounded-full font-bold hover:bg-neutral-200 transition-colors inline-block"
+                >
+                  Nuestra Historia
+                </Link>
+              </div>
             </div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {benefits.map((benefit, index) => (
-                <div key={index} className="bg-white rounded-xl p-6 shadow-lg">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
-                    <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <polyline points="20 6 9 17 4 12" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-neutral-600">{benefit.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="text-center mt-12">
-              <CTAButton href="/nosotros" variant="outline" size="lg">
-                Conocer Nuestra Historia
-              </CTAButton>
+            <div className="grid grid-cols-2 gap-4">
+              {/* Decorative image grid placeholder */}
+              <div className="bg-neutral-800 h-64 rounded-2xl w-full translate-y-8"></div>
+              <div className="bg-neutral-800 h-64 rounded-2xl w-full"></div>
             </div>
           </div>
         </div>
@@ -146,70 +132,43 @@ export default function HomePage() {
       {/* Reviews Section */}
       <ReviewsSection />
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-primary-600 to-primary-700 text-white">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              ¿Listo para Transformar tu Hogar?
-            </h2>
-            <p className="text-xl mb-8 text-primary-50">
-              Contáctanos hoy y obtén un presupuesto gratuito sin compromiso.
-              Nuestro equipo está listo para hacer realidad tu proyecto.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:641609822"
-                className="inline-flex items-center justify-center gap-2 bg-white text-primary-700 px-8 py-4 rounded-full font-semibold hover:bg-primary-50 transition-colors"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                </svg>
-                Llamar Ahora
-              </a>
-              <CTAButton
-                href="/contacto"
-                variant="accent"
-                size="lg"
-                className="!bg-accent-500 !hover:bg-accent-600 !text-white"
-              >
-                Solicitar Presupuesto Online
-              </CTAButton>
-            </div>
+      {/* Final CTA */}
+      <section className="py-24 bg-primary-900 relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/20" />
+        <div className="container-custom relative z-10 text-center">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+            ¿Listo para Transformar tu Hogar?
+          </h2>
+          <p className="text-xl text-primary-100 mb-10 max-w-2xl mx-auto">
+            Hablemos de tu proyecto. Presupuesto gratuito y sin compromiso.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="tel:641609822"
+              className="px-8 py-4 rounded-full bg-white text-primary-900 font-bold hover:bg-primary-50 transition-colors flex items-center justify-center gap-2"
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+              </svg>
+              Llamar Ahora
+            </a>
+            <Link
+              href="/contacto"
+              className="px-8 py-4 rounded-full bg-primary-700 text-white font-bold hover:bg-primary-600 transition-colors border border-primary-500"
+            >
+              Solicitar Presupuesto Online
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Location Info */}
-      <section className="py-12 bg-neutral-50 border-t border-neutral-200">
+      {/* Location Info Map Placeholder - Minimalist */}
+      <section className="bg-neutral-950 py-12 border-t border-neutral-900 text-neutral-400 text-sm text-center">
         <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-xl font-semibold text-neutral-900 mb-4">
-              Visítanos en Nuestra Tienda
-            </h3>
-            <div className="grid md:grid-cols-3 gap-6 text-neutral-700">
-              <div className="flex items-center justify-center gap-2">
-                <svg className="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                </svg>
-                <span>Pso. Val 21, 28804 Alcalá de Henares</span>
-              </div>
-              <div className="flex items-center justify-center gap-2">
-                <svg className="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                </svg>
-                <span>641 609 822 / 918 899 903</span>
-              </div>
-              <div className="flex items-center justify-center gap-2">
-                <svg className="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                </svg>
-                <span>Lun-Vie: 10-14h / 17-20h</span>
-              </div>
-            </div>
-          </div>
+          <p>Alcalá de Henares &bull; Madrid &bull; Corredor del Henares</p>
         </div>
       </section>
-    </>
+    </div>
   );
 }
+

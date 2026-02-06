@@ -1,6 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Star, CheckCircle2 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface Review {
   name: string;
@@ -47,128 +50,128 @@ export default function ReviewsSection() {
   const totalReviews = 30;
 
   return (
-    <section className="py-20 bg-white">
-      <div className="container-custom">
+    <section className="py-24 relative bg-neutral-900 overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary-900/10 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="container-custom relative z-10">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
-              Reseñas de Nuestros Clientes
-            </h2>
-            <p className="text-lg text-neutral-600">
-              La satisfacción de nuestros clientes es nuestra mejor carta de presentación
-            </p>
+          <div className="text-center mb-16">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
+            >
+              Opiniones Reales
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-lg text-neutral-400 max-w-2xl mx-auto"
+            >
+              La confianza de nuestros clientes es el sello de calidad más importante que tenemos.
+            </motion.p>
           </div>
 
           {/* Rating Summary */}
-          <div className="bg-gradient-to-br from-primary-50 to-white rounded-2xl p-8 md:p-12 mb-12 text-center">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="flex gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <svg
-                    key={i}
-                    className="w-8 h-8 text-accent-500"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row items-center justify-between bg-white/5 border border-white/10 rounded-3xl p-8 mb-16 backdrop-blur-sm"
+          >
+            <div className="flex items-center gap-6 mb-6 md:mb-0">
+              <div className="text-5xl font-bold text-white tracking-tight">{averageRating}</div>
+              <div className="flex flex-col">
+                <div className="flex gap-1 mb-1">
+                  {[1, 2, 3, 4, 5].map(i => (
+                    <Star key={i} className="w-5 h-5 text-yellow-500 fill-yellow-500" />
+                  ))}
+                </div>
+                <span className="text-neutral-400 text-sm">{totalReviews} reseñas en Google</span>
               </div>
             </div>
-            <div className="text-4xl font-bold text-neutral-900 mb-1">
-              {averageRating}
-            </div>
-            <div className="text-neutral-600">
-              {totalReviews} opiniones verificadas por Google
-            </div>
-          </div>
 
-          {/* Filters */}
-          <div className="flex justify-center gap-4 mb-8">
-            <button
-              onClick={() => setFilter('all')}
-              className={`px-6 py-2 rounded-full font-medium transition-all ${
-                filter === 'all'
-                  ? 'bg-primary-600 text-white'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
-              }`}
-            >
-              Todas
-            </button>
-            <button
-              onClick={() => setFilter(5)}
-              className={`px-6 py-2 rounded-full font-medium transition-all ${
-                filter === 5
-                  ? 'bg-primary-600 text-white'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
-              }`}
-            >
-              5 Estrellas
-            </button>
-            <button
-              onClick={() => setFilter(4)}
-              className={`px-6 py-2 rounded-full font-medium transition-all ${
-                filter === 4
-                  ? 'bg-primary-600 text-white'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
-              }`}
-            >
-              4 Estrellas
-            </button>
-          </div>
+            <div className="flex gap-2">
+              {[
+                { label: "Todas", value: "all" },
+                { label: "5 Estrellas", value: 5 },
+                { label: "4 Estrellas", value: 4 }
+              ].map((opt) => (
+                <button
+                  key={opt.label}
+                  onClick={() => setFilter(opt.value as 'all' | 5 | 4)}
+                  className={cn(
+                    "px-6 py-2 rounded-full font-medium transition-all text-sm",
+                    filter === opt.value
+                      ? "bg-primary-600 text-white shadow-lg shadow-primary-900/20"
+                      : "bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </motion.div>
 
           {/* Reviews Grid */}
-          <div className="grid md:grid-cols-2 gap-8">
-            {filteredReviews.map((review, index) => (
-              <div key={index} className="bg-neutral-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <div className="flex gap-1 mb-1">
-                      {[...Array(review.rating)].map((_, i) => (
-                        <svg
-                          key={i}
-                          className="w-5 h-5 text-accent-500"
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                        >
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
+          <motion.div
+            layout
+            className="grid md:grid-cols-2 gap-6"
+          >
+            <AnimatePresence>
+              {filteredReviews.map((review, index) => (
+                <motion.div
+                  key={index}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
+                  className="bg-neutral-800/50 border border-white/5 rounded-2xl p-8 hover:bg-neutral-800 transition-colors"
+                >
+                  <div className="flex items-start justify-between mb-6">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold">
+                        {review.name[0]}
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-white">{review.name}</h3>
+                        <div className="flex gap-0.5">
+                          {[...Array(review.rating)].map((_, i) => (
+                            <Star key={i} className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                    <h3 className="font-semibold text-neutral-900">{review.name}</h3>
+                    <span className="text-xs text-neutral-500 bg-black/20 px-2 py-1 rounded-full">{review.date}</span>
                   </div>
-                  <span className="text-sm text-neutral-500">{review.date}</span>
-                </div>
-                <p className="text-neutral-700 italic leading-relaxed">&ldquo;{review.text}&rdquo;</p>
-              </div>
-            ))}
-          </div>
+                  <p className="text-neutral-300 italic leading-relaxed relative pl-4 border-l-2 border-primary-500/30">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
 
-          {/* CTA - Enhanced */}
-          <div className="text-center mt-12">
-            <p className="text-neutral-700 mb-6 font-medium">
-              ¿Has trabajado con nosotros? Tu opinión nos ayuda a mejorar
-            </p>
+          {/* CTA */}
+          <div className="text-center mt-16">
             <a
               href="https://search.google.com/local/writereview?placeid=ChIJ2WvUGD9JQg0Rp1uFqeiEUmA"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-10 py-5 rounded-full font-semibold text-lg transition-all hover:shadow-xl hover:-translate-y-1"
+              className="inline-flex items-center gap-3 text-neutral-400 hover:text-white transition-colors text-sm group"
             >
-              <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 18.18 3L12 17.77 7.14 22 2 14.14l5-4.87L8.91 8.26 12 2z" />
-              </svg>
-              Deja una Reseña en Google
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
+              <span>Danos tu opinión en Google</span>
+              <CheckCircle2 className="w-4 h-4 text-green-500 group-hover:scale-110 transition-transform" />
             </a>
-            <p className="text-sm text-neutral-500 mt-4">
-              Solo te tomará 1 minuto y nos ayudará mucho
-            </p>
           </div>
         </div>
       </div>
     </section>
   );
 }
+

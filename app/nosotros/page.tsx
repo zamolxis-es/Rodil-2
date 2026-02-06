@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import CTAButton from '@/components/CTAButton';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Nosotros - Puertas y Armarios Rodil',
@@ -50,42 +50,47 @@ export default function NosotrosPage() {
   ];
 
   return (
-    <>
+    <div className="bg-neutral-950 text-white min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 py-20">
-        <div className="container-custom">
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-neutral-900 z-0">
+          <div className="absolute inset-0 opacity-10 bg-[url('/images/madera-bg-dark.png')] bg-cover bg-center mix-blend-overlay"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-neutral-950/80 to-neutral-950"></div>
+        </div>
+
+        <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-8 tracking-tight">
               Nuestra Historia,{' '}
-              <span className="text-primary-600">Tu Proyecto</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">Tu Proyecto</span>
             </h1>
-            <p className="text-xl text-neutral-700 leading-relaxed">
-              Más de 15 años creando espacios únicos en Alcalá de Henares y el Corredor del Henares.
-              Tradición artesanal, diseño moderno y compromiso absoluto con la calidad.
+            <p className="text-xl md:text-2xl text-neutral-300 leading-relaxed max-w-3xl mx-auto">
+              Más de 15 años creando espacios únicos en Alcalá de Henares.
+              Tradición artesanal, diseño moderno y un compromiso inquebrantable con la calidad.
             </p>
           </div>
         </div>
       </section>
 
       {/* Story Section */}
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-neutral-900 relative">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
-            <div className="prose prose-lg max-w-none">
-              <div className="bg-neutral-50 rounded-2xl p-8 md:p-12 mb-12">
-                <h2 className="text-3xl font-bold text-neutral-900 mb-6">
-                  ¿Quiénes Somos?
-                </h2>
-                <p className="text-neutral-700 mb-4 leading-relaxed">
-                  En <strong>Puertas y Armarios RODIL</strong> somos fabricantes e instaladores especializados en carpintería personalizada.
+            <div className="bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 mb-12 backdrop-blur-sm">
+              <h2 className="text-3xl font-bold text-white mb-8 border-l-4 border-primary-500 pl-4">
+                ¿Quiénes Somos?
+              </h2>
+              <div className="space-y-6 text-lg text-neutral-300 leading-relaxed">
+                <p>
+                  En <strong className="text-white">Puertas y Armarios RODIL</strong> somos fabricantes e instaladores especializados en carpintería personalizada.
                   Desde nuestra tienda en Alcalá de Henares, trabajamos para transformar los hogares de nuestros clientes con soluciones
                   que combinan funcionalidad, diseño y la máxima calidad.
                 </p>
-                <p className="text-neutral-700 mb-4 leading-relaxed">
+                <p>
                   Lo que comenzó como un taller de carpintería tradicional ha evolucionado hasta convertirnos en referentes de la zona,
-                  gracias a nuestro compromiso inquebrantable con la satisfacción del cliente y la excelencia en cada trabajo que realizamos.
+                  gracias a nuestro compromiso con la satisfacción del cliente y la excelencia en cada trabajo.
                 </p>
-                <p className="text-neutral-700 leading-relaxed">
+                <p>
                   Nuestro equipo está formado por profesionales apasionados por su oficio. Cada puerta que instalamos, cada armario que
                   diseñamos y cada tarima que colocamos lleva nuestra firma de calidad y atención al detalle.
                 </p>
@@ -96,34 +101,31 @@ export default function NosotrosPage() {
       </section>
 
       {/* Timeline */}
-      <section className="py-20 bg-gradient-to-br from-primary-50 to-white">
+      <section className="py-24 bg-neutral-950 border-t border-neutral-800">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
                 Nuestro Camino
               </h2>
-              <p className="text-lg text-neutral-600">
+              <p className="text-lg text-neutral-400">
                 Años de experiencia construyendo confianza en cada proyecto
               </p>
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-neutral-700 before:to-transparent">
               {timeline.map((item, index) => (
-                <div key={index} className="flex gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-                      {index + 1}
-                    </div>
+                <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-neutral-700 bg-neutral-900 group-hover:bg-primary-600 group-hover:border-primary-500 transition-colors shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_0_8px_rgba(23,23,23,0.5)] z-10 text-neutral-500 group-hover:text-white font-bold">
+                    {index + 1}
                   </div>
-                  <div className="flex-1 bg-white rounded-xl p-6 shadow-lg">
-                    <span className="inline-block bg-accent-100 text-accent-700 px-3 py-1 rounded-full text-sm font-semibold mb-2">
+
+                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-neutral-800 p-6 rounded-xl border border-white/5 shadow-xl">
+                    <span className="inline-block bg-primary-900/40 text-primary-400 border border-primary-500/30 px-3 py-1 rounded-full text-xs font-bold mb-3">
                       {item.year}
                     </span>
-                    <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-neutral-600">{item.description}</p>
+                    <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+                    <p className="text-neutral-400 text-sm leading-relaxed">{item.description}</p>
                   </div>
                 </div>
               ))}
@@ -133,26 +135,26 @@ export default function NosotrosPage() {
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-neutral-900">
         <div className="container-custom">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
                 Nuestros Valores
               </h2>
-              <p className="text-lg text-neutral-600">
+              <p className="text-lg text-neutral-400">
                 Los principios que guían cada uno de nuestros proyectos
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
               {values.map((value, index) => (
-                <div key={index} className="bg-gradient-to-br from-primary-50 to-white rounded-xl p-8 border border-primary-100">
-                  <div className="text-5xl mb-4">{value.icon}</div>
-                  <h3 className="text-2xl font-bold text-neutral-900 mb-3">
+                <div key={index} className="bg-neutral-800 rounded-2xl p-8 border border-white/5 hover:border-primary-500/30 transition-colors group">
+                  <div className="text-5xl mb-6 bg-neutral-900 w-20 h-20 rounded-2xl flex items-center justify-center shadow-inner">{value.icon}</div>
+                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-primary-400 transition-colors">
                     {value.title}
                   </h3>
-                  <p className="text-neutral-600 leading-relaxed">{value.description}</p>
+                  <p className="text-neutral-400 leading-relaxed">{value.description}</p>
                 </div>
               ))}
             </div>
@@ -160,79 +162,35 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-20 bg-neutral-900 text-white">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              ¿Por Qué Elegir RODIL?
-            </h2>
-            <p className="text-xl text-neutral-300 mb-12">
-              No solo vendemos productos, creamos soluciones que transforman hogares
-            </p>
-
-            <div className="grid md:grid-cols-3 gap-8 text-left">
-              <div className="bg-neutral-800 rounded-xl p-6">
-                <div className="text-4xl font-bold text-primary-400 mb-2">15+</div>
-                <div className="text-lg font-semibold mb-2">Años de Experiencia</div>
-                <p className="text-neutral-400 text-sm">
-                  Trayectoria consolidada en el sector de la carpintería
-                </p>
-              </div>
-
-              <div className="bg-neutral-800 rounded-xl p-6">
-                <div className="text-4xl font-bold text-accent-400 mb-2">100%</div>
-                <div className="text-lg font-semibold mb-2">Personalizado</div>
-                <p className="text-neutral-400 text-sm">
-                  Cada proyecto se adapta a tus necesidades específicas
-                </p>
-              </div>
-
-              <div className="bg-neutral-800 rounded-xl p-6">
-                <div className="text-4xl font-bold text-primary-400 mb-2">4.7</div>
-                <div className="text-lg font-semibold mb-2">Valoración Media</div>
-                <p className="text-neutral-400 text-sm">
-                  La satisfacción de nuestros clientes nos avala
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-accent-500 to-accent-600 text-white">
-        <div className="container-custom">
+      <section className="py-24 bg-gradient-to-r from-primary-900 to-primary-950 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/madera-bg-dark.png')] opacity-20 mix-blend-overlay bg-cover"></div>
+        <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight">
               ¿Hablamos de Tu Proyecto?
             </h2>
-            <p className="text-xl mb-8 text-accent-50">
+            <p className="text-xl mb-10 text-primary-100/80">
               Estamos aquí para ayudarte a hacer realidad tus ideas.
               Contáctanos sin compromiso y descubre la diferencia RODIL.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <CTAButton
+              <Link
                 href="/contacto"
-                variant="primary"
-                size="lg"
-                className="!bg-white !text-accent-600 hover:!bg-primary-50"
+                className="bg-white text-primary-950 px-8 py-4 rounded-full font-bold text-lg hover:bg-neutral-200 transition-colors"
               >
                 Solicitar Presupuesto
-              </CTAButton>
+              </Link>
               <a
                 href="tel:641609822"
-                className="inline-flex items-center justify-center gap-2 bg-accent-700 hover:bg-accent-800 text-white px-8 py-4 rounded-full font-semibold transition-colors border-2 border-white"
+                className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-white/30 text-white hover:bg-white/10 px-8 py-4 rounded-full font-bold text-lg transition-colors"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                </svg>
                 Llamar Ahora
               </a>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

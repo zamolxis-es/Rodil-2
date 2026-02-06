@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import CTAButton from '@/components/CTAButton';
+import Link from 'next/link';
 import { PuertasIcon, ArmariosIcon, TarimasIcon, CheckIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
@@ -151,16 +151,21 @@ export default function ServiciosPage() {
   ];
 
   return (
-    <>
+    <div className="bg-neutral-950 text-white min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 py-20">
-        <div className="container-custom">
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-neutral-900 z-0">
+          <div className="absolute inset-0 opacity-10 bg-[url('/images/madera-bg-dark.png')] bg-cover bg-center mix-blend-overlay"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-neutral-950/80 to-neutral-950"></div>
+        </div>
+
+        <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-8 tracking-tight">
               Nuestros{' '}
-              <span className="text-primary-600">Servicios</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">Servicios</span>
             </h1>
-            <p className="text-xl text-neutral-700 leading-relaxed">
+            <p className="text-xl md:text-2xl text-neutral-300 leading-relaxed max-w-3xl mx-auto">
               Soluciones integrales de carpintería personalizada para transformar tu hogar.
               Calidad artesanal, diseño moderno y atención profesional.
             </p>
@@ -173,41 +178,45 @@ export default function ServiciosPage() {
         <section
           key={service.id}
           id={service.id}
-          className={`py-20 ${serviceIndex % 2 === 0 ? 'bg-white' : 'bg-gradient-to-br from-primary-50 to-white'}`}
+          className={`py-24 relative ${serviceIndex % 2 === 0 ? 'bg-neutral-900' : 'bg-neutral-950'}`}
         >
-          <div className="container-custom">
+          {serviceIndex % 2 === 0 && (
+            <div className="absolute inset-0 bg-[url('/images/noise.png')] opacity-5 pointer-events-none"></div>
+          )}
+
+          <div className="container-custom relative z-10">
             <div className="max-w-6xl mx-auto">
-              <div className="text-center mb-12">
-                <div className="mb-4 flex justify-center">
-                  {service.id === 'puertas' && <PuertasIcon className="w-20 h-20 text-primary-600" />}
-                  {service.id === 'armarios' && <ArmariosIcon className="w-20 h-20 text-primary-600" />}
-                  {service.id === 'tarimas' && <TarimasIcon className="w-20 h-20 text-primary-600" />}
+              <div className="text-center mb-16">
+                <div className="mb-6 flex justify-center">
+                  <div className="p-4 bg-neutral-800 rounded-2xl border border-white/5 shadow-2xl">
+                    {service.id === 'puertas' && <PuertasIcon className="w-16 h-16 text-primary-500" />}
+                    {service.id === 'armarios' && <ArmariosIcon className="w-16 h-16 text-primary-500" />}
+                    {service.id === 'tarimas' && <TarimasIcon className="w-16 h-16 text-primary-500" />}
+                  </div>
                 </div>
-                <h2 className="text-4xl font-bold text-neutral-900 mb-2">
+                <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
                   {service.title}
                 </h2>
-                <p className="text-xl text-neutral-600 mb-6">{service.subtitle}</p>
-                <p className="text-lg text-neutral-700 max-w-3xl mx-auto">
+                <p className="text-xl text-primary-400 mb-6 font-medium tracking-wide uppercase text-sm">{service.subtitle}</p>
+                <p className="text-lg text-neutral-400 max-w-3xl mx-auto leading-relaxed">
                   {service.description}
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-8 mb-12">
+              <div className="grid md:grid-cols-2 gap-8 mb-16">
                 {service.features.map((feature, featureIndex) => (
-                  <div key={featureIndex} className="bg-white rounded-xl p-8 shadow-lg border border-neutral-100">
-                    <h3 className="text-2xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
-                      <span className="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white text-sm">
+                  <div key={featureIndex} className="bg-neutral-800/50 backdrop-blur-sm rounded-2xl p-8 border border-white/5 hover:border-primary-500/30 transition-colors">
+                    <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-4">
+                      <span className="w-10 h-10 bg-primary-900/40 border border-primary-500/20 rounded-full flex items-center justify-center text-primary-400 text-sm font-bold">
                         {featureIndex + 1}
                       </span>
                       {feature.title}
                     </h3>
-                    <ul className="space-y-3">
+                    <ul className="space-y-4">
                       {feature.items.map((item, itemIndex) => (
-                        <li key={itemIndex} className="flex items-start gap-3">
-                          <svg className="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                          </svg>
-                          <span className="text-neutral-700">{item}</span>
+                        <li key={itemIndex} className="flex items-start gap-3 group">
+                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary-500 group-hover:scale-150 transition-transform"></span>
+                          <span className="text-neutral-300 group-hover:text-white transition-colors">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -215,27 +224,35 @@ export default function ServiciosPage() {
                 ))}
               </div>
 
-              <div className="bg-accent-50 rounded-xl p-8 border border-accent-100">
-                <h3 className="text-2xl font-bold text-neutral-900 mb-4">
+              <div className="bg-gradient-to-br from-neutral-800 to-neutral-900 rounded-3xl p-8 md:p-12 border border-white/5 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-600/10 blur-[100px] rounded-full pointer-events-none"></div>
+                <h3 className="text-2xl font-bold text-white mb-8 relative z-10">
                   Ventajas de Elegir RODIL
                 </h3>
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid md:grid-cols-2 gap-y-4 gap-x-8 relative z-10">
                   {service.benefits.map((benefit, benefitIndex) => (
                     <div key={benefitIndex} className="flex items-start gap-3">
-                      <svg className="w-6 h-6 text-accent-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span className="text-neutral-700">{benefit}</span>
+                      <CheckIcon className="w-6 h-6 text-primary-500 flex-shrink-0 mt-0.5" />
+                      <span className="text-neutral-300">{benefit}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Imágenes del servicio */}
-              <div className="mt-12">
-                <h3 className="text-2xl font-bold text-neutral-900 mb-6 text-center">
-                  Galería de {service.title}
-                </h3>
+              <div className="mt-16">
+                <div className="flex justify-between items-end mb-8">
+                  <h3 className="text-2xl font-bold text-white">
+                    Galería de {service.title}
+                  </h3>
+                  <Link
+                    href="/galeria"
+                    className="text-primary-400 hover:text-white text-sm font-medium transition-colors flex items-center gap-1"
+                  >
+                    Ver todo <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </div>
+
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {service.id === 'puertas' && [
                     '/images/0-puertas/puerta-01.png',
@@ -243,12 +260,13 @@ export default function ServiciosPage() {
                     '/images/0-puertas/puerta-3.png',
                     '/images/0-puertas/puerta-4.png',
                   ].map((img, i) => (
-                    <div key={i} className="relative aspect-square rounded-lg overflow-hidden shadow-lg group">
+                    <div key={i} className="relative aspect-square rounded-xl overflow-hidden shadow-lg border border-white/5 group">
                       <img
                         src={img}
                         alt={`${service.title} ${i + 1}`}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
+                      <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
                     </div>
                   ))}
                   {service.id === 'armarios' && [
@@ -257,12 +275,13 @@ export default function ServiciosPage() {
                     '/images/2-armarios/armario-3.png',
                     '/images/1-vestidores/Dressing-1.png',
                   ].map((img, i) => (
-                    <div key={i} className="relative aspect-square rounded-lg overflow-hidden shadow-lg group">
+                    <div key={i} className="relative aspect-square rounded-xl overflow-hidden shadow-lg border border-white/5 group">
                       <img
                         src={img}
                         alt={`${service.title} ${i + 1}`}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
+                      <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
                     </div>
                   ))}
                   {service.id === 'tarimas' && [
@@ -271,25 +290,15 @@ export default function ServiciosPage() {
                     '/images/3-tarimas/tarima-3.png',
                     '/images/3-tarimas/tarima-4.png',
                   ].map((img, i) => (
-                    <div key={i} className="relative aspect-square rounded-lg overflow-hidden shadow-lg group">
+                    <div key={i} className="relative aspect-square rounded-xl overflow-hidden shadow-lg border border-white/5 group">
                       <img
                         src={img}
                         alt={`${service.title} ${i + 1}`}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
+                      <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
                     </div>
                   ))}
-                </div>
-                <div className="text-center mt-6">
-                  <a
-                    href="/galeria"
-                    className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-semibold"
-                  >
-                    Ver más en nuestra galería
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
                 </div>
               </div>
             </div>
@@ -298,37 +307,30 @@ export default function ServiciosPage() {
       ))}
 
       {/* Process Section */}
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-neutral-900 border-t border-neutral-800">
         <div className="container-custom">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
                 Nuestro Proceso de Trabajo
               </h2>
-              <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
+              <p className="text-lg text-neutral-400 max-w-2xl mx-auto">
                 Un proceso claro y transparente desde el primer contacto hasta la instalación final
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {process.map((item) => (
-                <div key={item.step} className="relative">
-                  <div className="bg-gradient-to-br from-primary-50 to-white rounded-xl p-6 border border-primary-100 h-full">
-                    <div className="absolute -top-3 -left-3 w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                <div key={item.step} className="relative group">
+                  <div className="bg-neutral-800 rounded-2xl p-8 border border-white/5 h-full group-hover:bg-neutral-800/80 transition-colors">
+                    <div className="absolute -top-4 -left-4 w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-900/30 group-hover:scale-110 transition-transform">
                       {item.step}
                     </div>
-                    <h3 className="text-xl font-bold text-neutral-900 mb-2 mt-2">
+                    <h3 className="text-xl font-bold text-white mb-4 mt-2">
                       {item.title}
                     </h3>
-                    <p className="text-neutral-600">{item.description}</p>
+                    <p className="text-neutral-400 group-hover:text-neutral-300 transition-colors">{item.description}</p>
                   </div>
-                  {item.step < process.length && (
-                    <div className="hidden lg:block absolute top-1/2 -right-3 transform -translate-y-1/2 z-10">
-                      <svg className="w-6 h-6 text-accent-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                      </svg>
-                    </div>
-                  )}
                 </div>
               ))}
             </div>
@@ -337,45 +339,49 @@ export default function ServiciosPage() {
       </section>
 
       {/* Zone Info */}
-      <section className="py-16 bg-gradient-to-r from-primary-600 to-primary-700 text-white">
-        <div className="container-custom">
+      <section className="py-20 bg-primary-900 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-[url('/images/noise.png')] opacity-10"></div>
+        <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">
+            <h3 className="text-2xl md:text-4xl font-bold text-white mb-6">
               Zona de Actuación
             </h3>
-            <p className="text-xl text-primary-50 mb-6">
+            <p className="text-xl text-primary-100 mb-10">
               Trabajamos en toda la zona del Corredor del Henares
             </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm">
-              <span className="bg-white/20 px-4 py-2 rounded-full">Alcalá de Henares</span>
-              <span className="bg-white/20 px-4 py-2 rounded-full">Torres de la Alameda</span>
-              <span className="bg-white/20 px-4 py-2 rounded-full">Coslada</span>
-              <span className="bg-white/20 px-4 py-2 rounded-full">San Fernando</span>
-              <span className="bg-white/20 px-4 py-2 rounded-full">Mejorada</span>
-              <span className="bg-white/20 px-4 py-2 rounded-full">Y toda la zona</span>
+            <div className="flex flex-wrap justify-center gap-4 text-sm font-medium">
+              <span className="bg-white/10 border border-white/20 px-6 py-3 rounded-full text-white backdrop-blur-sm">Alcalá de Henares</span>
+              <span className="bg-white/10 border border-white/20 px-6 py-3 rounded-full text-white backdrop-blur-sm">Torres de la Alameda</span>
+              <span className="bg-white/10 border border-white/20 px-6 py-3 rounded-full text-white backdrop-blur-sm">Coslada</span>
+              <span className="bg-white/10 border border-white/20 px-6 py-3 rounded-full text-white backdrop-blur-sm">San Fernando</span>
+              <span className="bg-white/10 border border-white/20 px-6 py-3 rounded-full text-white backdrop-blur-sm">Mejorada</span>
+              <span className="bg-white/10 border border-white/20 px-6 py-3 rounded-full text-white backdrop-blur-sm">Y toda la zona</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-neutral-50">
+      <section className="py-24 bg-neutral-950">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-6">
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
               ¿Listo para Iniciar tu Proyecto?
             </h2>
-            <p className="text-xl text-neutral-600 mb-8">
+            <p className="text-xl text-neutral-400 mb-10">
               Solicita un presupuesto gratuito sin compromiso.
               Nuestro equipo está listo para asesorarte.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <CTAButton href="/contacto" variant="accent" size="lg">
+              <Link
+                href="/contacto"
+                className="bg-primary-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-500 hover:shadow-lg hover:shadow-primary-900/20 transition-all"
+              >
                 Solicitar Presupuesto
-              </CTAButton>
+              </Link>
               <a
                 href="tel:641609822"
-                className="inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white px-8 py-4 rounded-full font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-neutral-800 hover:bg-neutral-700 text-white px-8 py-4 rounded-full font-semibold transition-colors border border-white/10"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -386,6 +392,6 @@ export default function ServiciosPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
